@@ -1,2 +1,5 @@
 # Claude Code local settings (machine-specific)
 .claude/settings.local.json
+
+# Server-generated Webalizer statistics (contain visitor data)
+public_html/stats/
