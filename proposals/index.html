@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>მიმოსის საიტის ვარიანტები</title>
+<link rel="icon" href="../public_html/images/MimosiLogoSmall.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a proposal for the site owner choosing between three plans
+   IDEA a renovation proposal for the "house of knowledge": survey of the current state, three plans side by side, the mock-ups
+   PICTURE the options map: three columns, effort drawn to one scale, criteria as rows, verdict on B
+   COLOUR white ground, ink, logo green for marks, amber marks the recommended plan
+   TYPE Noto Sans Georgian 700 + 400
+   LAYOUT laptop: title and conclusion across the top, options map beneath at full width; phone: same order, compact marks */
+:root{color-scheme:light;--ink:#1b2410;--mut:#555d4e;--line:#e3e5dc;--g:#2f6410;--gl:#76af2c;--am:#ffb600;--amt:#fff6d6;--soft:#f7f8f3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 "Noto Sans Georgian",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.22}
+h1{font-size:clamp(30px,3.4vw,44px)}
+h2{font-size:clamp(23px,2.2vw,30px)}
+h3{font-size:18px}
+p{margin:0}
+a{color:var(--g)}
+.band{padding-block:clamp(32px,4.5vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:18px;max-width:68ch;margin-top:14px}
+.small{font-size:14px;color:var(--mut)}
+/* options map */
+.map{margin-top:32px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.mrow{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.mrow:first-child{border-top:0}
+.mrow>div{padding:10px 16px;display:flex;align-items:center;gap:8px}
+.mrow>div:first-child{font-size:15px}
+.mrow>div:nth-child(3){background:var(--amt)}
+.head>div{align-items:flex-start;flex-direction:column;gap:2px;padding-block:16px}
+.head .k{font-size:13px;font-weight:700;color:var(--mut)}
+.head b{font-size:17px;line-height:1.3}
+.head span{font-size:14px;color:var(--mut)}
+.head .rec{border-top:4px solid var(--am);padding-top:12px}
+.tag{display:inline-block;background:var(--am);color:var(--ink);font-size:12px;font-weight:700;padding:1px 8px;border-radius:5px;margin-top:4px}
+.effort>div{flex-direction:column;align-items:stretch;gap:4px}
+.bar{height:12px;background:#eceee6;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--g);border-radius:6px}
+.effort em{font-style:normal;font-weight:700;font-size:14px;white-space:nowrap}
+.mk{width:22px;height:22px;flex:none}
+.mrow .t{font-size:14px;color:var(--mut)}
+.no{color:#b3b8aa;font-weight:700;width:22px;text-align:center}
+/* previews */
+.headrow{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px}
+.seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:9px;overflow:hidden}
+.seg button{font:600 14px "Noto Sans Georgian",sans-serif;border:0;background:#fff;color:var(--ink);padding:8px 16px;cursor:pointer;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.previews{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px}
+body[data-dev=phone] .previews{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.pv-card{margin:0;display:block;color:var(--ink);text-decoration:none}
+.pv{position:relative;height:clamp(240px,28vw,380px);overflow:hidden;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+body[data-dev=phone] .pv{height:520px}
+.pv iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0;pointer-events:none;background:#fff}
+.pv-card:hover .pv{border-color:var(--g)}
+.cap{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin-top:10px}
+.cap b{font-size:17px}
+.cap span{color:var(--mut);font-size:15px}
+.cap u{margin-left:auto;color:var(--g);font-size:14px;font-weight:600;text-decoration:none}
+/* findings */
+.find{background:var(--soft)}
+.groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:24px}
+.grp{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.grp h3{display:flex;justify-content:space-between;gap:12px}
+.grp h3 span{font-size:14px;color:var(--mut);font-weight:600;white-space:nowrap}
+.grp ul{margin:10px 0 0;padding-left:18px}
+.grp li{margin-top:6px;font-size:15px}
+.grp code{font-size:13px;background:var(--soft);padding:0 4px;border-radius:4px;overflow-wrap:anywhere}
+/* plans */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:24px}
+.plan{border:1px solid var(--line);border-radius:12px;padding:20px}
+.plan.rec{border:2px solid var(--am);background:var(--amt)}
+.plan .k{font-size:13px;font-weight:700;color:var(--mut)}
+.plan h3{margin:2px 0 10px}
+.plan dl{margin:0}
+.plan dt{font-weight:700;font-size:14px;margin-top:12px}
+.plan dd{margin:2px 0 0;font-size:15px}
+.plan ul{margin:4px 0 0;padding-left:18px;font-size:15px}
+.next{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:20px}
+.next ol,.next ul{margin:8px 0 0;padding-left:20px}
+.next li{margin-top:6px}
+.foot{border-top:1px solid var(--line);padding:20px max(5vw,16px);font-size:14px;color:var(--mut)}
+@media(max-width:999px){
+.plans{grid-template-columns:minmax(0,1fr)}
+body[data-dev=phone] .previews{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+.mrow{grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,.7fr))}
+.mrow>div{padding:8px 8px}
+.mrow>div:first-child{font-size:14px}
+.head span:not(.k),.head b,.mrow .t{display:none}
+.head .k{font-size:20px;color:var(--ink)}
+.effort em{white-space:normal;font-size:12px}
+.previews,.groups,.next{grid-template-columns:minmax(0,1fr)}
+body[data-dev=phone] .pv{height:380px}
+}
+</style>
+</head>
+<body data-dev="desk">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="yes" viewBox="0 0 22 22"><circle cx="11" cy="11" r="11" fill="#2f6410"/><path d="M6 11.3l3.2 3.2L16 7.8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="part" viewBox="0 0 22 22"><circle cx="11" cy="11" r="9.8" fill="#fff" stroke="#c98a00" stroke-width="2.4"/><path d="M11 1.2A9.8 9.8 0 0 1 11 20.8Z" fill="#c98a00"/></symbol>
+</defs></svg>
+
+<header class="band" style="padding-bottom:0">
+<div class="wrap">
+<h1>mimosi.ge: სამი ვარიანტი განახლებისთვის</h1>
+<p class="lede">ამჟამინდელ საიტზე ბოლო სიახლე 2018 წლისაა, სურათების ნაწილი არ ჩანს, მთავარი გვერდი 18 მბ-ს ტვირთავს, ქართული ტექსტი კი შესაფერისი შრიფტის გარეშე და მკრთალად ჩანს. გირჩევთ ვარიანტ B-ს: ახალ ერთგვერდიან საიტს, რომელიც მშობელს პირველივე ეკრანზე ეუბნება, რას სთავაზობს ცენტრი, და დარეკვამდე ან ჩაწერამდე მიჰყავს.</p>
+<div class="map" role="table" aria-label="ვარიანტების შედარება" id="map"></div>
+<p class="small" style="margin-top:10px">ნახევრად შევსებული ნიშანი ნიშნავს „ნაწილობრივ“. დრო ერთი დეველოპერის მიახლოებითი შეფასებაა, კონტენტის შეგროვების გარეშე.</p>
+</div>
+</header>
+
+<section class="band" id="look">
+<div class="wrap">
+<div class="headrow"><h2>როგორ გამოიყურება</h2><div class="seg" role="group" aria-label="მოწყობილობა"><button type="button" data-dev="desk" aria-pressed="true">კომპიუტერი</button><button type="button" data-dev="phone" aria-pressed="false">ტელეფონი</button></div></div>
+<p class="small" style="margin-top:6px">მაკეტები ცოცხალი გვერდებია: დააჭირეთ ნებისმიერს სრულად სანახავად. ტექსტები აღებულია ამჟამინდელი საიტიდან, ფოტოები ცენტრის 2017 წლის ფოტოებია, შეკუმშული.</p>
+<div class="previews">
+<a class="pv-card" href="../public_html/index.html"><div class="pv"><iframe src="../public_html/index.html" title="ამჟამინდელი საიტი" tabindex="-1" loading="lazy"></iframe></div><div class="cap"><b>ახლა</b><span>ამჟამინდელი საიტი</span><u>გახსნა ↗</u></div></a>
+<a class="pv-card" href="variant-a.html"><div class="pv"><iframe src="variant-a.html" title="ვარიანტი A" tabindex="-1" loading="lazy"></iframe></div><div class="cap"><b>A</b><span>იგივე შაბლონი, გასწორებული</span><u>გახსნა ↗</u></div></a>
+<a class="pv-card" href="variant-b.html"><div class="pv"><iframe src="variant-b.html" title="ვარიანტი B" tabindex="-1" loading="lazy"></iframe></div><div class="cap"><b>B</b><span>ახალი ერთგვერდიანი საიტი</span><u>გახსნა ↗</u></div></a>
+<a class="pv-card" href="variant-c.html"><div class="pv"><iframe src="variant-c.html" title="ვარიანტი C" tabindex="-1" loading="lazy"></iframe></div><div class="cap"><b>C</b><span>პლატფორმა რეგისტრაციით და კაბინეტით</span><u>გახსნა ↗</u></div></a>
+</div>
+</div>
+</section>
+
+<section class="band find" id="findings">
+<div class="wrap">
+<h2>რა ვნახე ამჟამინდელ საიტზე</h2>
+<p class="small" style="margin-top:6px">შემოწმებულია www.mimosi.ge და რეპოზიტორიის public_html, 2026 წლის 10 დეკემბერს.</p>
+<div class="groups">
+<div class="grp"><h3>გატეხილი <span>7</span></h3><ul>
+<li>„ლოგიკცენტრის“ სიახლის სურათი Twitter-იდან იტვირთება და აღარ ჩანს: <code>pbs.twimg.com/media/Cdx_TaVW0AALvdi.jpg</code></li>
+<li>გალერეაში ერთი ფოტოს მისამართი შეცდომითაა (<code>PhotoGalaryIMG_20170912_192229.jpg</code>), მე-12 ფოტო საერთოდ არ არის ჩასმული.</li>
+<li>გალერეის გვერდის სათაურია <code>Generic - Editorial by HTML5 UP</code>.</li>
+<li>ძებნის ველი არაფერს ეძებს, ელფოსტის ბმული <code>href="#"</code>-ია, ტელეფონზე დაჭერით ვერ დარეკავთ.</li>
+<li>ქვეგვერდებიდან მენიუს „ჩვენ შესახებ“ არ მუშაობს, „ლოგიკცენტრზე“ „ფოტოგალერეაც“.</li>
+<li><code>og:image</code> არარსებულ ფაილზე მიუთითებს, <code>favicon.ico</code> არ არსებობს (404).</li>
+<li>„ანგარიშების ნომრები:“ ცარიელია.</li>
+</ul></div>
+<div class="grp"><h3>ძველი და ნელი <span>4</span></h3><ul>
+<li>სიახლეები 2017–2018 წლისაა („ღია კარის დღე“, 14 სექტემბერი, 2017), ამიტომ საიტი მიტოვებულად გამოიყურება.</li>
+<li>მთავარი გვერდი 7 stock-ფოტოს 5000+ პიქსელზე ტვირთავს: ≈17.5 მბ. შეკუმშვის შემდეგ ≈0.4 მბ-ია, ხარისხის ხილული დანაკარგის გარეშე.</li>
+<li>გალერეა 10 ფოტოს ≈11 მბ-ად ტვირთავს, ყველას სრულ სიგანეზე, ერთმანეთის ქვეშ.</li>
+<li>შაბლონი 2016 წლისაა (skel.js, jQuery, IE8/IE9 მხარდაჭერა), კოდში ბევრი დაკომენტარებული lorem ipsum-ია.</li>
+</ul></div>
+<div class="grp"><h3>წაკითხვადობა <span>4</span></h3><ul>
+<li>შაბლონის შრიფტები (Open Sans, Roboto Slab) ქართულ ასოებს არ შეიცავს, ამიტომ ტექსტი სისტემური შრიფტით ჩანს.</li>
+<li>ძირითადი ტექსტის ფერი <code>#7f888f</code> თეთრ ფონზე: კონტრასტი 3.6:1, საჭიროა მინიმუმ 4.5:1.</li>
+<li><code>user-scalable=no</code> ტელეფონზე გადიდებას კრძალავს.</li>
+<li>მთავარი გვერდი ტელეფონზე ≈12 ეკრანია (9600 პიქსელი) უწყვეტი ტექსტით, კონტაქტი კი დამალულ მენიუშია.</li>
+</ul></div>
+<div class="grp"><h3>შინაარსი და ბრენდი <span>6</span></h3><ul>
+<li>პირველ ეკრანზე მხოლოდ მისალმებაა: არ ჩანს, რას სთავაზობს ცენტრი, ვისთვის და როგორ ჩაეწეროს. ღილაკი არ არის.</li>
+<li>არ არის საგნების სია, განრიგი, ფასები და პედაგოგები.</li>
+<li>stock-ფოტოები ნამდვილის ნაცვლად. ცენტრის ნამდვილი ფოტოები (შესასვლელი წარწერით, საკლასო ოთახები) მხოლოდ გალერეაშია.</li>
+<li>შაბლონის მარჯნისფერი აქცენტი <code>#f56a6a</code> ლოგოს ყვითელსა და მწვანეს არ ერგება.</li>
+<li>შეცდომები: „თბილის“, „სხვადასხა“, „განათლებულ თაობა“, „მის განვითარებას“.</li>
+<li>არ არის <code>lang="ka"</code>, meta description, robots.txt და sitemap.xml.</li>
+</ul></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="plans">
+<div class="wrap">
+<h2>ვარიანტები დეტალურად</h2>
+<div class="plans">
+<article class="plan"><p class="k">A</p><h3>გაჯანსაღება</h3><dl>
+<dt>რას ვაკეთებთ</dt><dd><ul><li>ვასწორებთ ყველა გატეხილ სურათსა და ბმულს</li><li>ვკუმშავთ ფოტოებს: საიტის ფოტოები 31.6 მბ → 0.9 მბ</li><li>Noto Sans Georgian, ლოგოს ფერები, მუქი ტექსტი</li><li>პირველ ეკრანზე შეთავაზება და ღილაკი „დარეკვა“</li><li>ვშლით ძველ სიახლეს, ძებნას და შაბლონის ნარჩენებს, ვასწორებთ შეცდომებს, ვამატებთ SEO-ტეგებს</li></ul></dd>
+<dt>დრო</dt><dd>≈1 დღე</dd>
+<dt>მინუსი</dt><dd>2016 წლის შაბლონი, გრძელი ტექსტი და ჩაწერის ფორმის უქონლობა რჩება.</dd>
+</dl></article>
+<article class="plan rec"><p class="k">B <span class="tag">რეკომენდებული</span></p><h3>ახალი ერთგვერდიანი საიტი</h3><dl>
+<dt>სტრუქტურა</dt><dd>შეთავაზება და ღილაკები → პროგრამები → 4 ნაბიჯი → რატომ მიმოსი → ნამდვილი ფოტოები → პირობები → ჩაწერის ფორმა და კონტაქტი. ტელეფონზე ქვედა ზოლი „დარეკვა / ჩაწერა“. „ლოგიკცენტრი“ ცალკე გვერდად რჩება.</dd>
+<dt>ტექნიკა</dt><dd>სუფთა HTML და CSS jQuery-ის გარეშე, შეკუმშული ფოტოები. ფორმა ელფოსტაზე იგზავნება (პატარა PHP სკრიპტით ან ფორმის სერვისით). იგივე ჰოსტინგი.</dd>
+<dt>დრო</dt><dd>≈4–5 დღე + ცენტრისგან კონტენტის მიღება</dd>
+<dt>მინუსი</dt><dd>სიახლის დასამატებლად HTML უნდა შეიცვალოს, ამიტომ სიახლეებისთვის Facebook-ის გვერდზე ბმული სჯობს.</dd>
+</dl></article>
+<article class="plan"><p class="k">C</p><h3>პლატფორმა</h3><dl>
+<dt>რას ვაკეთებთ</dt><dd><ul><li>მრავალგვერდიანი საიტი: პროგრამები, პედაგოგები, სიახლეები, გალერეა</li><li>პროგრამების მაძიებელი და ონლაინ რეგისტრაცია</li><li>მართვის პანელი: განაცხადები, სიახლეები, განრიგი</li><li>მშობლის კაბინეტი: სიმულაციების შედეგები, დასწრება, კვარტალური ანგარიში</li></ul></dd>
+<dt>ტექნიკა</dt><dd>სერვერი ბაზით, მაგალითად ASP.NET Core + React + SQL Server, ან მზა CMS. საჭიროა ავტორიზაცია და არასრულწლოვანთა მონაცემების დაცვა.</dd>
+<dt>დრო</dt><dd>≈4–6 კვირა + მუდმივი მხარდაჭერა</dd>
+<dt>მინუსი</dt><dd>ძვირია და მხოლოდ მაშინ ღირს, თუ ცენტრი შედეგებსა და სიახლეებს რეგულარულად შეიყვანს.</dd>
+</dl></article>
+</div>
+<div class="next">
+<div><h3>რას გირჩევთ</h3><ol>
+<li>A-ს სწრაფი ნაწილი ახლავე: ფოტოების შეკუმშვა და გატეხილი სურათებისა და ბმულების გასწორება. ეს რამდენიმე საათის საქმეა და B-საც გამოადგება.</li>
+<li>შემდეგ B, როგორც ახალი საიტი იმავე ჰოსტინგზე.</li>
+<li>C მოგვიანებით, თუ ონლაინ ჩაწერების რაოდენობა ამას გაამართლებს. B-ს დიზაინი და ტექსტები C-შიც გამოდგება.</li>
+</ol></div>
+<div><h3>რა უნდა დაადასტუროს ცენტრმა</h3><ul>
+<li>რომელი პროგრამები მოქმედებს ახლა (მაგალითად, ისევ არის თუ არა „ლოგიკცენტრი“) და რომელი საგნები ისწავლება</li>
+<li>ფასები და განრიგი: ვაჩვენოთ თუ არა საიტზე</li>
+<li>ახალი ფოტოები მოსწავლეებითა და პედაგოგებით, მშობლების თანხმობით</li>
+<li>ტელეფონი, ელფოსტა, სამუშაო საათები და ანგარიშების ნომრები</li>
+</ul></div>
+</div>
+</div>
+</section>
+
+<footer class="foot"><div class="wrap">მაკეტები და ეს გვერდი <code>proposals</code> საქაღალდეშია, <code>public_html</code>-ის გარეთ: ჰოსტინგზე არაფერი შეცვლილა.</div></footer>
+
+<script>
+{
+const Y = '<svg class="mk" aria-label="კი"><use href="#yes"/></svg>';
+const P = '<svg class="mk" aria-label="ნაწილობრივ"><use href="#part"/></svg>';
+const N = '<span class="no" aria-label="არა">–</span>';
+const rows = [
+  ['გატეხილი სურათები და ბმულები გასწორებული', [Y], [Y], [Y]],
+  ['ჩატვირთვა: 18 მბ → 0.4 მბ', [Y], [Y], [Y]],
+  ['ქართული შრიფტი და ლოგოს ფერები', [Y], [Y], [Y]],
+  ['პირველ ეკრანზე შეთავაზება და ღილაკები', [P, 'მხოლოდ ბანერი'], [Y], [Y]],
+  ['მოსახერხებელი ტელეფონზე', [P, 'გრძელი გვერდი'], [Y], [Y]],
+  ['ნამდვილი ფოტოები, პროგრამები, პირობები', [N], [Y], [Y]],
+  ['ჩაწერის ფორმა', [N], [Y, 'ელფოსტაზე'], [Y, 'მართვის პანელში']],
+  ['სიახლეები და განრიგი კოდის გარეშე', [N], [N, 'Facebook-ის ბმული'], [Y]],
+  ['მშობლის კაბინეტი', [N], [N], [Y]],
+  ['ჰოსტინგი', [null, 'იგივე'], [null, 'იგივე'], [null, 'სერვერი ბაზით']]
+];
+const effort = [['≈1 დღე', 1], ['≈5 დღე', 5], ['≈4–6 კვირა', 25]];
+const cell = ([mark, note]) => `<div role="cell">${mark || ''}${note ? `<span class="t">${note}</span>` : ''}</div>`;
+document.getElementById('map').innerHTML =
+  `<div class="mrow head" role="row"><div role="columnheader"></div>
+   <div role="columnheader"><span class="k">A</span><b>გაჯანსაღება</b><span>იგივე შაბლონი, გასწორებული</span></div>
+   <div role="columnheader" class="rec"><span class="k">B</span><b>ახალი ერთგვერდიანი საიტი</b><span class="tag">რეკომენდებული</span></div>
+   <div role="columnheader"><span class="k">C</span><b>პლატფორმა</b><span>რეგისტრაცია, მართვა, კაბინეტი</span></div></div>` +
+  `<div class="mrow effort" role="row"><div role="rowheader">სამუშაო დრო</div>${effort.map(([t, d]) => `<div role="cell"><div class="bar"><i style="width:${Math.max(3, d / 30 * 100)}%"></i></div><em>${t}</em></div>`).join('')}</div>` +
+  rows.map(([label, ...c]) => `<div class="mrow" role="row"><div role="rowheader">${label}</div>${c.map(cell).join('')}</div>`).join('');
+
+const fit = () => {
+  const phone = document.body.dataset.dev === 'phone';
+  document.querySelectorAll('.pv').forEach(box => {
+    const f = box.firstElementChild, W = box.clientWidth, H = box.clientHeight;
+    const iw = phone ? 390 : 1366;
+    const s = phone ? Math.min(H / 844, W / iw) : W / iw;
+    f.style.width = iw + 'px';
+    f.style.height = (phone ? 844 : Math.ceil(H / s)) + 'px';
+    f.style.transform = `scale(${s})`;
+    f.style.left = phone ? Math.round((W - iw * s) / 2) + 'px' : '0px';
+  });
+};
+document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+  document.body.dataset.dev = b.dataset.dev;
+  document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  fit();
+}));
+const previewObserver = new ResizeObserver(fit);
+document.querySelectorAll('.pv').forEach(box => previewObserver.observe(box));
+}
+</script>
+</body>
+</html>

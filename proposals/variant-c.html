@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>მიმოსი, ვარიანტი C</title>
+<link rel="icon" href="../public_html/images/MimosiLogoSmall.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;700&family=Noto+Serif+Georgian:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a centre that runs registration and parent reports online, calm and orderly
+   IDEA the centre's front desk moved online: find a programme, register, open the parent's quarterly envelope on screen
+   PICTURE the working programme finder fills the first screen; lower down, the parent dashboard with a progress chart (sample)
+   COLOUR white ground, amber #ffb600 band leads the first screen, logo green #2f6410 for actions, ink #1b2410
+   TYPE Noto Serif Georgian 700 headings, Noto Sans Georgian for UI and text
+   LAYOUT laptop: utility strip, nav, amber band with the title over the finder (filters left, results right); phone: title, filters, results */
+:root{color-scheme:light;--am:#ffb600;--ye:#ffc61a;--g:#76af2c;--gd:#2f6410;--ink:#1b2410;--mut:#545c4c;--line:#e4e2d8;--soft:#fbf8ef}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 "Noto Sans Georgian",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.2}
+h1,h2{font-family:"Noto Serif Georgian","Noto Sans Georgian",serif;font-weight:700}
+h1{font-size:clamp(30px,3.6vw,46px)}
+h2{font-size:clamp(25px,2.6vw,34px)}
+h3{font-size:18px;font-weight:700}
+p{margin:0}
+a{color:var(--gd)}
+img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,5vw,80px);padding-inline:max(5vw,16px)}
+.sub{color:var(--mut);margin-top:10px;max-width:62ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:8px;border:2px solid var(--gd);background:var(--gd);color:#fff;font:700 15px/1.2 "Noto Sans Georgian",sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#3b7a16;border-color:#3b7a16}
+.btn.line{background:#fff;color:var(--gd)}
+.btn.sm{min-height:40px;padding:0 16px}
+.btn:focus-visible,.chip:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+/* top */
+.util{background:var(--ink);color:#e7ecdf;font-size:14px;padding:6px max(5vw,16px);display:flex;flex-wrap:wrap;gap:4px 22px}
+.util a{color:#e7ecdf;text-decoration:none}
+.util .right{margin-left:auto;font-weight:600;color:var(--ye)}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand svg{width:38px;height:38px;flex:none}
+.menu{display:flex;gap:20px;margin-left:auto}
+.menu a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.menu a:hover{color:var(--gd)}
+/* hero + finder */
+.hero{background:var(--am)}
+.hero .sub{color:#3a2f00}
+.finder{margin-top:28px;background:#fff;border-radius:16px;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);overflow:hidden}
+.filters{padding:24px;background:var(--soft);border-right:1px solid var(--line)}
+.flabel{font-weight:700;font-size:14px;margin:18px 0 8px}
+.flabel:first-child{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:600 14px/1.25 "Noto Sans Georgian",sans-serif;color:var(--ink);background:#fff;border:1.5px solid #cfccbf;border-radius:8px;padding:8px 12px;cursor:pointer;text-align:left}
+.chip small{display:block;font-weight:400;font-size:13px;color:var(--mut)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip.on small{color:#d9dfcf}
+#aud{flex-direction:column}
+#aud .chip{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+#aud .chip small{display:inline}
+.results{padding:12px 24px 20px}
+.res{display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.res-main{flex:1}
+.meta,.tags{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:4px;font-size:14px;color:var(--mut)}
+.tags span{background:#eef5e2;color:var(--gd);font-weight:600;font-size:13px;padding:2px 8px;border-radius:6px}
+.more,.note{font-size:13px;color:var(--mut);margin-top:12px}
+/* register */
+.reg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;margin-top:28px;align-items:start}
+.form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 18px;border:1px solid var(--line);border-radius:14px;padding:24px}
+.form .full{grid-column:1/-1}
+.form label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.form input[type=text],.form input[type=tel],.form select{width:100%;font:16px/1.4 "Noto Sans Georgian",sans-serif;padding:11px 12px;border:1.5px solid #cfccbf;border-radius:8px;background:#fff;color:var(--ink)}
+.picks{display:flex;flex-wrap:wrap;gap:8px}
+.picks label{margin:0;font-weight:600;border:1.5px solid #cfccbf;border-radius:8px;padding:8px 14px;cursor:pointer}
+.picks input{position:absolute;opacity:0}
+.picks label:has(input:checked){background:var(--ink);border-color:var(--ink);color:#fff}
+.agree{display:flex;gap:10px;align-items:center;font-size:14px}
+.agree input{width:20px;height:20px;accent-color:var(--gd)}
+.done{grid-column:1/-1;background:#eef5e2;color:var(--gd);border-radius:10px;padding:14px 16px;font-weight:600}
+.next{list-style:none;margin:0;padding:0}
+.next li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 16px;padding-bottom:22px;position:relative}
+.next li::before{content:"";position:absolute;left:21px;top:44px;bottom:0;border-left:2px solid var(--line)}
+.next li:last-child::before{display:none}
+.dot{width:44px;height:44px;border-radius:50%;background:var(--am);display:grid;place-items:center;grid-row:span 2}
+.dot svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.next p{color:var(--mut);font-size:15px}
+.next .visit{display:block;margin-top:6px;padding:16px 18px;background:var(--soft);border:1px solid var(--line);border-radius:12px}
+.next .visit::before{display:none}
+.next .visit p{color:var(--ink)}
+/* parent portal */
+.portal{background:var(--soft);border-block:1px solid var(--line)}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:48px;align-items:center}
+.ticks{margin:18px 0 0;padding-left:20px}
+.ticks li+li{margin-top:6px}
+.dash{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+.dash-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.badge{background:var(--ye);color:var(--ink);font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px}
+.who{color:var(--mut);font-size:14px;margin-top:2px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.stat{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.stat b{display:block;font-size:22px;line-height:1.2;white-space:nowrap}
+.stat span{font-size:13px;color:var(--mut)}
+.up{color:var(--gd);font-size:13px;font-weight:700}
+.ctitle{font-weight:700;font-size:14px;margin-top:18px}
+.fig{position:relative;height:200px;margin-top:6px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:13px "Noto Sans Georgian",sans-serif;fill:var(--mut);paint-order:stroke;stroke:#fff;stroke-width:4px}
+.fig .gl{stroke:#eceadf}
+.fig .ln{fill:none;stroke:var(--gd);stroke-width:3;stroke-linejoin:round}
+.fig .ar{fill:#e6f1d3}
+.fig .last{font-weight:700;fill:var(--gd);font-size:15px}
+.quote{margin-top:14px;padding:12px 14px;background:var(--soft);border-radius:10px;font-size:14px}
+.quote span{display:block;color:var(--mut);font-size:13px;margin-top:4px}
+/* news */
+.news{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px}
+.post img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px}
+.post time{display:block;font-size:14px;color:var(--mut);margin-top:12px}
+.post h3{margin-top:4px}
+.post p{color:var(--mut);font-size:15px;margin-top:6px}
+/* footer */
+.foot{background:var(--ink);color:#e7ecdf;padding:40px max(5vw,16px)}
+.cols{display:grid;grid-template-columns:1.3fr repeat(3,minmax(0,1fr));gap:28px}
+.foot h3{color:#fff;font-size:15px;margin-bottom:8px}
+.foot ul{list-style:none;margin:0;padding:0;font-size:14px}
+.foot li+li{margin-top:4px}
+.foot a{color:#e7ecdf}
+.foot .brand{color:#fff}
+.foot small{display:block;margin-top:28px;color:#b9c2ad;font-size:13px}
+.mock{position:fixed;left:12px;bottom:12px;z-index:30;background:var(--ink);color:#fff;font-size:13px;font-weight:600;padding:8px 12px;border-radius:8px;text-decoration:none;border:1px solid #fff3}
+@media(max-width:1239px){
+.menu{order:3;width:100%;margin:0;overflow-x:auto;padding-bottom:2px}
+.nav .btn{margin-left:auto}
+}
+@media(max-width:999px){
+.finder,.reg,.pgrid{grid-template-columns:minmax(0,1fr)}
+.filters{border-right:0;border-bottom:1px solid var(--line)}
+.news{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+.util .mail{display:none}
+.nav .btn{display:none}
+.filters,.results{padding:16px}
+.res{flex-direction:column;align-items:stretch;gap:10px}
+.form{grid-template-columns:minmax(0,1fr);padding:18px}
+.stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.stat:last-child{grid-column:span 2}
+.news,.cols{grid-template-columns:minmax(0,1fr)}
+.mock{display:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="logo" viewBox="0 0 60 60">
+<path d="M30 0Q20 6 3.6 8.5V27.1Q20 24.5 30 17.9Z" fill="#ffb600"/>
+<path d="M30 0Q40 6 56.4 8.5V27.1Q40 24.5 30 17.9Z" fill="#ffc61a"/>
+<path d="M5.4 27.6Q20 26 30 19.6Q40 26 54.6 27.6L52 30.2Q40 29 30 23.2Q20 29 8 30.2Z" fill="#d6d6d6"/>
+<path d="M9.5 60V32.1Q20 30.5 30 25.4Q40 30.5 50.5 32.1V60Z" fill="#76af2c"/>
+<rect x="21" y="33.7" width="18" height="18" fill="#fff"/>
+</symbol>
+</defs></svg>
+
+<div class="util"><a href="tel:+995577386177">577 38 61 77</a><a class="mail" href="mailto:contact@mimosi.ge">contact@mimosi.ge</a><a class="right" href="#portal">მშობლის კაბინეტი</a></div>
+<header class="nav">
+<a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg>ცოდნის სახლი მიმოსი</a>
+<nav class="menu"><a href="#top">პროგრამები</a><a href="#portal">მშობლებს</a><a href="#news">სიახლეები</a><a href="#">პედაგოგები</a><a href="#">გალერეა</a><a href="#contact">კონტაქტი</a></nav>
+<a class="btn" href="#register">ონლაინ რეგისტრაცია</a>
+</header>
+
+<section class="band hero" id="top">
+<div class="wrap">
+<h1>იპოვეთ შესაფერისი პროგრამა</h1>
+<p class="sub">აირჩიეთ, ვინ სწავლობს და რომელი საგანი აინტერესებს. ჩაეწერეთ ონლაინ: პირველი ორი გაკვეთილი უფასოა.</p>
+<div class="finder">
+<div class="filters">
+<p class="flabel">ვინ სწავლობს?</p><div class="chips" id="aud"></div>
+<p class="flabel">საგანი</p><div class="chips" id="subj"></div>
+<div id="fmtRow"><p class="flabel">ფორმატი</p><div class="chips" id="fmt"></div></div>
+</div>
+<div class="results"><div id="res"></div><p class="note">განრიგი ნიმუშია: რეალურ საიტზე მას ცენტრი მართვის პანელიდან ცვლის.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="register">
+<div class="wrap">
+<h2>ონლაინ რეგისტრაცია</h2>
+<p class="sub">ადგილზე ბარათის შევსების ნაცვლად განაცხადი ერთ წუთში იგზავნება, ცენტრი კი მას მართვის პანელში ხედავს.</p>
+<div class="reg">
+<form class="form" id="rform">
+<div class="full"><label for="rprog">პროგრამა</label><input type="text" id="rprog" placeholder="აირჩიეთ ზემოთ ან ჩაწერეთ" required></div>
+<div><label for="rname">მოსწავლის სახელი და გვარი</label><input type="text" id="rname" autocomplete="name" required></div>
+<div><label for="rclass">კლასი</label><select id="rclass"><option>სკოლამდელი</option><option>I–IV</option><option>V–IX</option><option>X–XI</option><option selected>XII / აბიტურიენტი</option></select></div>
+<div><label for="rparent">მშობლის სახელი</label><input type="text" id="rparent"></div>
+<div><label for="rphone">ტელეფონი</label><input type="tel" id="rphone" autocomplete="tel" placeholder="5XX XX XX XX" required></div>
+<div class="full"><label>სასურველი დრო</label><div class="picks"><label><input type="radio" name="t" value="დილა">დილა</label><label><input type="radio" name="t" value="შუადღე" checked>შუადღე</label><label><input type="radio" name="t" value="საღამო">საღამო</label></div></div>
+<div class="full agree"><input type="checkbox" id="ragree" required><label for="ragree" style="margin:0;font-weight:400">ვეთანხმები <a href="#">წესებსა და პირობებს</a></label></div>
+<div class="full"><button class="btn" type="submit">განაცხადის გაგზავნა</button></div>
+<p class="done" id="rdone" hidden>განაცხადი მიღებულია, რეგისტრატორი დაგიკავშირდებათ. (მაკეტი: მონაცემები არსად იგზავნება.)</p>
+</form>
+<ol class="next">
+<li><span class="dot"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h5"/></svg></span><h3>განაცხადი მართვის პანელში</h3><p>ცენტრი ხედავს ახალ განაცხადს და იღებს შეტყობინებას ელფოსტაზე.</p></li>
+<li><span class="dot"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><h3>რეგისტრატორი გირეკავთ</h3><p>შეგირჩევთ ჯგუფს და მოსახერხებელ განრიგს.</p></li>
+<li><span class="dot"><svg viewBox="0 0 24 24"><path d="M4 7h16v13H4zM4 7l2-3h12l2 3M12 11v5M9.5 13.5h5"/></svg></span><h3>ორი უფასო გაკვეთილი</h3><p>შემდეგ გადახდა ბანკის ფილიალში ან, სურვილისამებრ, ონლაინ.</p></li>
+<li class="visit"><p><b>რეგისტრაცია ადგილზეც შეიძლება:</b> თბილისი, მუხიანის დასახლება, I მიკრორაიონი, კორპუსი 13. ტელეფონი <a href="tel:+995577386177">577 38 61 77</a>.</p></li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="band portal" id="portal">
+<div class="wrap pgrid">
+<div>
+<h2>მშობლის კაბინეტი</h2>
+<p class="sub">კვარტლის კონვერტი ახლა ონლაინაც: მშობელი ერთ გვერდზე ხედავს, როგორ მიდის შვილის მომზადება.</p>
+<ul class="ticks">
+<li>სიმულირებული გამოცდების შედეგები თითოეული საგნით</li>
+<li>დასწრება და შემდეგი გაკვეთილის დრო</li>
+<li>პედაგოგის კომენტარი და კვარტალური ანგარიში PDF-ად</li>
+</ul>
+</div>
+<div class="dash" aria-label="მშობლის კაბინეტის ნიმუში">
+<div class="dash-head"><h3>სანიმუშო მოსწავლე, XII კლასი</h3><span class="badge">ნიმუში</span></div>
+<p class="who">მათემატიკა: ეროვნული გამოცდები</p>
+<div class="stats">
+<div class="stat"><b id="lastv">74%</b><span>ბოლო სიმულაცია</span> <span class="up" id="delta"></span></div>
+<div class="stat"><b>96%</b><span>დასწრება</span></div>
+<div class="stat"><b>ხუთ, 16:30</b><span>შემდეგი გაკვეთილი</span></div>
+</div>
+<p class="ctitle">სიმულირებული გამოცდები, შედეგი %</p>
+<div class="fig" id="chart"></div>
+<p class="quote">„ამოცანების ამოხსნის ტემპი გაუმჯობესდა. შემდეგი კვარტლის ფოკუსი: გეომეტრია.“<span>პედაგოგის კომენტარი</span></p>
+</div>
+</div>
+</section>
+
+<section class="band" id="news">
+<div class="wrap">
+<h2>სიახლეები</h2>
+<p class="sub">სიახლეებს ცენტრი თავად ამატებს მართვის პანელიდან. ქვემოთ მოცემული ჩანაწერები ნიმუშია.</p>
+<div class="news">
+<article class="post"><img src="img/photo-1.jpg" alt="საკლასო ოთახი"><time datetime="2026-12-01">1 დეკემბერი, 2026</time><h3>ზამთრის ინტენსიური კურსი აბიტურიენტებისთვის</h3><p>რეგისტრაცია ღიაა: დამატებითი სიმულირებული გამოცდები და შედეგების ანალიზი.</p></article>
+<article class="post"><img src="img/photo-6.jpg" alt="საკლასო ოთახი ფანჯრით"><time datetime="2026-11-15">15 ნოემბერი, 2026</time><h3>ლოგიკცენტრი: ახალი ჯგუფი</h3><p>შაბათ-კვირის სკოლა: წიგნიერება, მათემატიკური ლოგიკა და გამოყენებითი ხელოვნება.</p></article>
+<article class="post"><img src="img/photo-0.jpg" alt="ცენტრის დერეფანი"><time datetime="2026-10-20">20 ოქტომბერი, 2026</time><h3>ღია კარის დღე</h3><p>გაიცანით პედაგოგები და მიიღეთ ინფორმაცია პროგრამებისა და განრიგის შესახებ.</p></article>
+</div>
+</div>
+</section>
+
+<footer class="foot" id="contact">
+<div class="wrap">
+<div class="cols">
+<div><a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg>ცოდნის სახლი მიმოსი</a><p style="margin-top:12px;font-size:14px">თბილისი, მუხიანის დასახლება, I მიკრორაიონი, კორპუსი 13</p></div>
+<div><h3>პროგრამები</h3><ul><li><a href="#top">ეროვნული გამოცდები</a></li><li><a href="#top">სასკოლო საგნები</a></li><li><a href="#top">ლოგიკცენტრი</a></li></ul></div>
+<div><h3>ცენტრი</h3><ul><li><a href="#">ჩვენ შესახებ</a></li><li><a href="#">პედაგოგები</a></li><li><a href="#">გალერეა</a></li><li><a href="#">წესები და პირობები</a></li></ul></div>
+<div><h3>კონტაქტი</h3><ul><li><a href="tel:+995577386177">577 38 61 77</a></li><li><a href="mailto:contact@mimosi.ge">contact@mimosi.ge</a></li><li><a href="https://www.facebook.com/mimosi.ge/">Facebook</a></li><li><a href="#">მართვის პანელი</a></li></ul></div>
+</div>
+<small>© 2026 ცოდნის სახლი მიმოსი. მაკეტი: განრიგი, სიახლეები და კაბინეტის მონაცემები ნიმუშია. <a href="index.html">ყველა ვარიანტი</a></small>
+</div>
+</footer>
+<a class="mock" href="index.html">ვარიანტი C · მაკეტი ← ყველა ვარიანტი</a>
+
+<script>
+{
+const AUD = [{id: 'kid', label: 'პატარა', sub: 'შაბათ-კვირის სკოლა'}, {id: 'pupil', label: 'მოსწავლე', sub: 'სასკოლო საგნები'}, {id: 'abit', label: 'აბიტურიენტი', sub: 'ეროვნული გამოცდები'}];
+const SCHOOL = ['ქართული ენა და ლიტერატურა', 'მათემატიკა', 'ინგლისური ენა', 'ისტორია', 'ფიზიკა', 'ქიმია', 'ბიოლოგია'];
+const SUBJ = {kid: ['წიგნიერება', 'მათემატიკური ლოგიკა', 'გამოყენებითი ხელოვნება'], pupil: SCHOOL, abit: SCHOOL};
+const DAYS = ['ორშ, ოთხ', 'სამ, ხუთ', 'ორშ, პარ', 'ოთხ, პარ'];
+const TIMES = ['15:00', '16:30', '18:00'];
+const st = {aud: 'abit', subj: 'ყველა', fmt: 'ჯგუფური'};
+const $ = id => document.getElementById(id);
+const chip = (g, v, on, label) => `<button type="button" class="chip${on ? ' on' : ''}" data-g="${g}" data-v="${v}" aria-pressed="${on}">${label}</button>`;
+
+function render() {
+  const subs = SUBJ[st.aud];
+  $('aud').innerHTML = AUD.map(a => chip('aud', a.id, st.aud === a.id, `${a.label}<small>${a.sub}</small>`)).join('');
+  $('subj').innerHTML = ['ყველა', ...subs].map(s => chip('subj', s, st.subj === s, s)).join('');
+  $('fmtRow').hidden = st.aud === 'kid';
+  $('fmt').innerHTML = ['ჯგუფური', 'ინდივიდუალური'].map(f => chip('fmt', f, st.fmt === f, f)).join('');
+  const list = st.subj === 'ყველა' ? subs : [st.subj];
+  $('res').innerHTML = list.slice(0, 4).map(s => {
+    const i = subs.indexOf(s);
+    const kid = st.aud === 'kid';
+    const kind = kid ? 'ლოგიკცენტრი' : st.aud === 'abit' ? 'ეროვნული გამოცდები' : 'სასკოლო კურსი';
+    const fmt = kid ? 'ჯგუფური' : st.fmt;
+    const when = kid ? 'შაბათი და კვირა, 1 საათი' : fmt === 'ინდივიდუალური' ? 'დრო შეთანხმებით' : `${DAYS[i % 4]}, ${TIMES[i % 3]}`;
+    const tags = kid ? (s === 'მათემატიკური ლოგიკა' ? ['პედაგოგი ნატალია ჭყონია'] : ['მცირე ჯგუფი'])
+      : st.aud === 'abit' ? ['20+ სიმულირებული გამოცდა', 'სადიაგნოსტიკო ტესტი'] : ['სადიაგნოსტიკო ტესტი', 'კვარტალური ანგარიში'];
+    return `<article class="res"><div class="res-main"><h3>${s}</h3><p class="meta"><span>${kind}</span><span>${fmt}</span><span>${when}</span></p><p class="tags">${tags.map(t => `<span>${t}</span>`).join('')}</p></div><button type="button" class="btn sm" data-prog="${s}: ${kind}, ${fmt}">ჩაწერა</button></article>`;
+  }).join('') + (list.length > 4 ? `<p class="more">და კიდევ ${list.length - 4} საგანი: აირჩიეთ საგანი მარცხნივ.</p>` : '');
+}
+
+document.addEventListener('click', e => {
+  const c = e.target.closest('.chip');
+  if (c) {
+    if (c.dataset.g === 'aud') { st.aud = c.dataset.v; st.subj = 'ყველა'; } else { st[c.dataset.g] = c.dataset.v; }
+    render();
+    return;
+  }
+  const b = e.target.closest('[data-prog]');
+  if (b) {
+    $('rprog').value = b.dataset.prog;
+    $('rclass').selectedIndex = st.aud === 'kid' ? 0 : st.aud === 'abit' ? 4 : 2;
+    $('register').scrollIntoView({behavior: 'smooth'});
+    setTimeout(() => $('rname').focus({preventScroll: true}), 500);
+  }
+});
+$('rform').addEventListener('submit', e => { e.preventDefault(); $('rdone').hidden = false; });
+render();
+
+const data = [42, 48, 51, 55, 61, 64, 70, 74];
+$('delta').textContent = `+${data.at(-1) - data.at(-2)}`;
+const fig = $('chart');
+const draw = () => {
+  const W = fig.clientWidth, H = fig.clientHeight, m = {l: 34, r: 46, t: 12, b: 26};
+  const x = i => m.l + i * (W - m.l - m.r) / (data.length - 1);
+  const y = v => m.t + (1 - v / 100) * (H - m.t - m.b);
+  const grid = [0, 50, 100].map(v => `<line class="gl" x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}"/><text x="${m.l - 8}" y="${y(v) + 4}" text-anchor="end">${v}</text>`).join('');
+  const pts = data.map((v, i) => `${x(i)},${y(v)}`);
+  const area = `M${x(0)},${y(0)} L${pts.join(' L')} L${x(data.length - 1)},${y(0)} Z`;
+  const step = W < 420 ? 2 : 1;
+  const xl = data.map((v, i) => i % step === 0 || i === data.length - 1 ? `<text x="${x(i)}" y="${H - 6}" text-anchor="middle">${i + 1}</text>` : '').join('');
+  const dots = data.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="${i === data.length - 1 ? 5 : 3}" fill="#2f6410"/>`).join('');
+  fig.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${grid}<path class="ar" d="${area}"/><polyline class="ln" points="${pts.join(' ')}"/>${dots}${xl}<text class="last" x="${x(data.length - 1) + 9}" y="${y(data.at(-1)) + 5}">${data.at(-1)}%</text></svg>`;
+};
+const chartObserver = new ResizeObserver(draw);
+chartObserver.observe(fig);
+}
+</script>
+</body>
+</html>

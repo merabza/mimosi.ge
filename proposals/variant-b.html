@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>მიმოსი, ვარიანტი B</title>
+<meta name="description" content="სასწავლო ცენტრი მუხიანში: მომზადება ეროვნული და საატესტატო გამოცდებისთვის ინდივიდუალური გეგმით. პირველი ორი გაკვეთილი უფასოა.">
+<link rel="icon" href="../public_html/images/MimosiLogoSmall.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a neighbourhood learning centre talking plainly to parents and teens
+   IDEA the logo's "house of knowledge": an open-book roof over a green house, repeated on every programme card
+   PICTURE a sunny scene with the logo house drawn large on a hill, a bird on the book roof, a path leading to it
+   COLOUR white ground; logo green leads (#76af2c fields, #2f6410 text), amber #ffb600 roof and buttons, sunny #fff4cc sky
+   TYPE Noto Sans Georgian 800 for headings, 400 for text (full Georgian coverage)
+   LAYOUT laptop: nav, full-bleed scene with the title in its sky on the left; phone: title, house, buttons, sticky call bar */
+:root{color-scheme:light;--sky:#fff4cc;--g:#76af2c;--gd:#2f6410;--gl:#a6cf5e;--am:#ffb600;--ye:#ffc61a;--ink:#1b2410;--mut:#4d5845;--line:#e2e8d6;--tint:#f3f8e8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 "Noto Sans Georgian",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.18;margin:0}
+h1{font-size:clamp(32px,4vw,52px);letter-spacing:-.01em}
+h2{font-size:clamp(26px,2.8vw,36px)}
+h3{font-size:19px}
+p{margin:0}
+a{color:var(--gd)}
+img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.sub{color:var(--mut);margin-top:10px;max-width:60ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:12px;background:var(--am);border:2px solid var(--am);color:var(--ink);font:700 16px/1.2 inherit;font-family:inherit;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--ye);border-color:var(--ye)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gd);outline-offset:2px}
+.btn.ghost{background:#fff;border-color:var(--gd);color:var(--gd)}
+.btn.ghost:hover{background:var(--tint)}
+.btn.small{min-height:42px;padding:0 16px;font-size:15px}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding:10px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:800;font-size:18px;white-space:nowrap}
+.brand svg{width:40px;height:40px;flex:none}
+.brand b{color:var(--gd)}
+.links{display:flex;gap:22px;margin-left:auto}
+.links a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.links a:hover{color:var(--gd)}
+/* hero */
+.hero{position:relative;background:var(--sky);overflow:hidden}
+.scene{display:block}
+.h-title,.h-cta{position:relative;z-index:1}
+.lead{font-size:18px;color:#3a4430;margin-top:18px;max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.facts{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-wrap:wrap;gap:10px 22px;font-size:15px;font-weight:600}
+.facts li{display:flex;align-items:center;gap:8px}
+.facts svg{width:20px;height:20px;flex:none}
+@media(min-width:900px){
+.hero{display:grid;grid-template-columns:minmax(0,600px);align-content:center;min-height:min(80svh,640px);padding:56px max(5vw,16px) 112px}
+.scene.wide{position:absolute;inset:0;width:100%;height:100%}
+.scene.narrow{display:none}
+}
+@media(max-width:899px){
+.scene.wide{display:none}
+.scene.narrow{width:100%;height:auto;aspect-ratio:580/500}
+.h-title{padding:32px 16px 4px}
+.h-cta{padding:8px 16px 32px;background:var(--gl)}
+.h-cta .facts{color:var(--ink)}
+.links{order:3;width:100%;margin:0;overflow-x:auto;padding-bottom:2px}
+}
+/* programmes */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:36px}
+.card{display:flex;flex-direction:column}
+.roof{display:block;width:100%;height:46px}
+.card-body{flex:1;display:flex;flex-direction:column;background:var(--tint);border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;padding:22px 24px 24px;margin-inline:10px}
+.for{color:var(--gd);font-weight:600;font-size:15px;margin-top:4px}
+.card ul{margin:16px 0 20px;padding-left:20px;color:#2b3424}
+.card li+li{margin-top:6px}
+.card .go{margin-top:auto;align-self:flex-start;font-weight:700;text-decoration:none}
+.card .go:hover{text-decoration:underline}
+/* route */
+.route{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;position:relative}
+.route::before{content:"";position:absolute;left:32px;right:0;top:31px;border-top:3px dashed var(--gl)}
+.route li{position:relative}
+.st{width:64px;height:64px;border-radius:50%;background:#fff;border:3px solid var(--g);display:grid;place-items:center;margin-bottom:16px}
+.st svg{width:30px;height:30px;fill:none;stroke:var(--gd);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.route p{color:var(--mut);margin-top:8px;font-size:16px}
+/* why */
+.why{background:var(--gd);color:#fff}
+.why-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:32px}
+.why h3{color:var(--ye);margin-bottom:8px}
+.why p{color:#eef4e4;font-size:16px}
+/* space */
+.mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(120px,14vw,190px);gap:10px;margin-top:28px}
+.mosaic img{width:100%;height:100%;object-fit:cover;border-radius:8px}
+.mosaic .big{grid-column:span 2;grid-row:span 2}
+.mosaic .tall{grid-row:span 2}
+.mosaic .wide{grid-column:span 2}
+/* terms */
+.terms{background:var(--tint)}
+.qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 40px;margin:32px 0 0}
+.qa div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.qa dt{font-weight:800}
+.qa dd{margin:6px 0 0;color:var(--mut);font-size:16px}
+/* contact */
+.contact{background:var(--sky)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+.form{background:#fff;border:1px solid #f0e2a8;border-radius:16px;padding:28px}
+.form label{display:block;font-weight:600;font-size:15px;margin:18px 0 6px}
+.form input,.form select{width:100%;font:16px/1.4 inherit;font-family:inherit;padding:12px 14px;border:1.5px solid #c9d2bd;border-radius:10px;background:#fff;color:var(--ink)}
+.form .btn{margin-top:22px;width:100%}
+.ok{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--tint);color:var(--gd);font-weight:600;font-size:15px}
+.reach h3{margin-bottom:14px}
+.lines{list-style:none;padding:0;margin:0}
+.lines li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid #f0e2a8}
+.lines span{color:var(--mut);font-size:15px}
+.door{margin:22px 0 0}
+.door img{width:100%;height:240px;object-fit:cover;object-position:center 30%;border-radius:12px}
+.door figcaption{font-size:14px;color:var(--mut);margin-top:8px}
+/* footer, call bar, badge */
+.foot{background:var(--ink);color:#e7ecdf;padding:32px max(5vw,16px) 40px}
+.foot .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px}
+.foot .brand{color:#fff}
+.foot .brand b{color:var(--ye)}
+.foot p{font-size:14px}
+.callbar{display:none}
+.mock{position:fixed;left:12px;bottom:12px;z-index:30;background:var(--ink);color:#fff;font-size:13px;font-weight:600;padding:8px 12px;border-radius:8px;text-decoration:none}
+.mock:hover{color:var(--ye)}
+@media(max-width:899px){
+.cards,.why-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cards .card:last-child{grid-column:span 2}
+.route{grid-template-columns:repeat(2,minmax(0,1fr))}
+.route::before{display:none}
+.two{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+body{font-size:16px;padding-bottom:72px}
+.cards,.why-grid,.qa{grid-template-columns:minmax(0,1fr)}
+.cards .card:last-child{grid-column:auto}
+.route{grid-template-columns:minmax(0,1fr);gap:20px}
+.route li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 16px}
+.route li .st{grid-row:span 2;margin:0}
+.route p{margin-top:4px}
+.mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:120px}
+.mosaic .wide{grid-column:span 2}
+.nav .btn.small{display:none}
+.lines li{grid-template-columns:minmax(0,1fr);gap:2px}
+.callbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:25;background:#fff;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+.mock{display:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="logo" viewBox="0 0 60 60">
+<path d="M30 0Q20 6 3.6 8.5V27.1Q20 24.5 30 17.9Z" fill="#ffb600"/>
+<path d="M30 0Q40 6 56.4 8.5V27.1Q40 24.5 30 17.9Z" fill="#ffc61a"/>
+<path d="M5.4 27.6Q20 26 30 19.6Q40 26 54.6 27.6L52 30.2Q40 29 30 23.2Q20 29 8 30.2Z" fill="#d6d6d6"/>
+<path d="M9.5 60V32.1Q20 30.5 30 25.4Q40 30.5 50.5 32.1V60Z" fill="#76af2c"/>
+<rect x="21" y="33.7" width="18" height="18" fill="#fff"/>
+</symbol>
+<symbol id="tuft" viewBox="0 0 24 14"><path d="M0 14Q3 2 6 14Q9 0 12 14Q15 3 18 14Q21 5 24 14Z" fill="#8cc04a"/></symbol>
+<g id="scene">
+<rect width="1440" height="560" fill="#fff4cc"/>
+<circle cx="1170" cy="270" r="250" fill="#fff0bd"/>
+<circle cx="1170" cy="270" r="185" fill="#ffe7a0"/>
+<path d="M560 560C760 470 980 440 1440 410V560Z" fill="#cfe5a2"/>
+<rect x="1371" y="320" width="15" height="180" fill="#7a5a2b"/>
+<circle cx="1380" cy="292" r="62" fill="#8cc04a"/>
+<circle cx="1414" cy="334" r="44" fill="#7db63a"/>
+<circle cx="1350" cy="334" r="40" fill="#96c957"/>
+<path d="M1042 500V325Q1120 312 1170 283Q1220 312 1298 325V500Z" fill="#76af2c"/>
+<path d="M1042 500V325Q1120 312 1170 283V500Z" fill="#6ea42a"/>
+<rect x="1114" y="342" width="112" height="112" fill="#fff"/>
+<rect x="1114" y="342" width="112" height="14" fill="#f1f1f1"/>
+<path d="M1170 342V454M1114 398H1226" stroke="#e6e6e6" stroke-width="7"/>
+<path d="M1016 300Q1110 292 1170 250Q1230 292 1324 300L1300 316Q1225 308 1170 272Q1115 308 1040 316Z" fill="#e2e2e2"/>
+<path d="M1170 125Q1115 165 1005 178V294Q1115 280 1170 237Z" fill="#ffb600"/>
+<path d="M1170 125Q1225 165 1335 178V294Q1225 280 1170 237Z" fill="#ffc61a"/>
+<path d="M1005 294Q1115 280 1170 237V245Q1115 288 1005 301Z" fill="#d99a00"/>
+<path d="M1335 294Q1225 280 1170 237V245Q1225 288 1335 301Z" fill="#e3ab10"/>
+<g transform="translate(1170 126)">
+<path d="M-3-3L-8 1M3-3L7 1" stroke="#7a5a2b" stroke-width="3" stroke-linecap="round"/>
+<path d="M22-22L46-32L40-14Z" fill="#c98a00"/>
+<ellipse cx="2" cy="-19" rx="25" ry="15" fill="#e39b00"/>
+<circle cx="-19" cy="-34" r="12" fill="#e39b00"/>
+<path d="M-30-37L-42-33L-30-29Z" fill="#c0392b"/>
+<circle cx="-22" cy="-36" r="2.4" fill="#1b2410"/>
+<path d="M-5-24Q10-36 24-20Q8-13-5-24Z" fill="#c98a00"/>
+</g>
+<circle cx="1003" cy="492" r="26" fill="#8cc04a"/>
+<circle cx="1030" cy="498" r="19" fill="#7db63a"/>
+<path d="M0 560V530C320 505 720 520 1000 500C1160 490 1300 494 1440 486V560Z" fill="#a6cf5e"/>
+<path d="M-10 552C300 540 640 548 900 524C990 515 1070 506 1150 503" fill="none" stroke="#e9f3cf" stroke-width="12" stroke-linecap="round"/>
+<use href="#tuft" x="70" y="514" width="24" height="14"/>
+<use href="#tuft" x="270" y="508" width="20" height="12"/>
+<use href="#tuft" x="470" y="506" width="24" height="14"/>
+<use href="#tuft" x="690" y="505" width="20" height="12"/>
+<use href="#tuft" x="880" y="496" width="24" height="14"/>
+<use href="#tuft" x="1240" y="484" width="24" height="14"/>
+<use href="#tuft" x="1330" y="481" width="20" height="12"/>
+</g>
+<symbol id="ok" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#2f6410"/><path d="M5.5 10.2l3 3 6-6.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs>
+</svg>
+
+<header class="nav">
+<a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg><span>ცოდნის სახლი <b>მიმოსი</b></span></a>
+<nav class="links"><a href="#programs">პროგრამები</a><a href="#how">როგორ ვმუშაობთ</a><a href="#space">სივრცე</a><a href="#terms">პირობები</a><a href="#contact">კონტაქტი</a></nav>
+<a class="btn small" href="tel:+995577386177">577 38 61 77</a>
+</header>
+
+<section class="hero" id="top">
+<svg class="scene wide" viewBox="0 0 1440 560" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><use href="#scene"/></svg>
+<div class="h-title">
+<h1>მომზადება ეროვნული და საატესტატო გამოცდებისთვის</h1>
+<p class="lead">სასწავლო ცენტრი მუხიანში. ყოველ მოსწავლეს ვურჩევთ უმოკლეს გზას სასურველ შედეგამდე: ვიწყებთ სადიაგნოსტიკო ტესტით და ვაგრძელებთ მასზე მორგებული გეგმით.</p>
+</div>
+<svg class="scene narrow" viewBox="860 60 580 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#scene"/></svg>
+<div class="h-cta">
+<div class="cta"><a class="btn" href="#contact">ჩაეწერეთ უფასო გაკვეთილზე</a><a class="btn ghost" href="tel:+995577386177">დარეკეთ: 577 38 61 77</a></div>
+<ul class="facts">
+<li><svg><use href="#ok"/></svg>პირველი ორი გაკვეთილი უფასოა</li>
+<li><svg><use href="#ok"/></svg>20-ზე მეტი სიმულირებული გამოცდა</li>
+<li><svg><use href="#ok"/></svg>ფსიქოლოგის მხარდაჭერა</li>
+</ul>
+</div>
+</section>
+
+<section class="band" id="programs">
+<div class="wrap">
+<h2>პროგრამები</h2>
+<p class="sub">ჯგუფური ან ინდივიდუალური სწავლება, მოსწავლის სურვილის მიხედვით.</p>
+<div class="cards" id="cards"></div>
+</div>
+</section>
+
+<section class="band" id="how" style="padding-top:0">
+<div class="wrap">
+<h2>ოთხი ნაბიჯი პირველი ტესტიდან გამოცდამდე</h2>
+<ol class="route">
+<li><span class="st"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M8.5 13l2.5 2.5 4.5-5"/></svg></span><h3>სადიაგნოსტიკო ტესტი</h3><p>საგნის პედაგოგი და ფსიქოლოგი აფასებენ მოსწავლის ცოდნასა და უნარებს.</p></li>
+<li><span class="st"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg></span><h3>ინდივიდუალური გეგმა</h3><p>მოსწავლე სწავლობს საკუთარ ტემპში, მასზე მორგებული მეთოდებით.</p></li>
+<li><span class="st"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M12 13V9.5M10 3h4M12 3v3M18 6l1.5-1.5"/></svg></span><h3>ვარჯიში და სიმულაციები</h3><p>კურსის განმავლობაში 20-ზე მეტი სიმულირებული გამოცდა და შედეგების სწრაფი ანალიზი.</p></li>
+<li><span class="st"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 7.5l9 6 9-6"/></svg></span><h3>ანგარიში მშობელს</h3><p>კვარტლის ბოლოს მშობელი იღებს კონვერტს შვილის პროგრესის დეტალური აღწერით.</p></li>
+</ol>
+</div>
+</section>
+
+<section class="band why">
+<div class="wrap">
+<h2>რატომ მიმოსი</h2>
+<div class="why-grid">
+<div><h3>ფსიქოლოგიური სამსახური</h3><p>გამოცდილი სპეციალისტები ეხმარებიან როგორც ტიპური, ისე სპეციალური საჭიროების მქონე მოსწავლეებს.</p></div>
+<div><h3>დამღლელი დავალებების გარეშე</h3><p>დღის გეგმა ცენტრშივე სრულდება და მოსწავლე სახლში დამღლელი საშინაო დავალებების გარეშე მიდის.</p></div>
+<div><h3>მშობელი საქმის კურსშია</h3><p>ინდივიდუალური შეხვედრები პედაგოგებთან და მუდმივი კავშირი ტელეფონითა თუ ონლაინ.</p></div>
+<div><h3>წახალისება</h3><p>სერტიფიკატები, ექსკურსია-ლაშქრობები და შეხვედრები სხვადასხვა დარგის სპეციალისტებთან.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="space">
+<div class="wrap">
+<h2>ჩვენი სივრცე</h2>
+<p class="sub">მყუდრო, ნათელი საკლასო ოთახები მუხიანის პირველ მიკრორაიონში. მშვიდ გარემოში ყველა პირობაა შექმნილი სწავლისთვის.</p>
+<div class="mosaic">
+<img class="big" src="img/photo-1.jpg" alt="საკლასო ოთახი დაფით და მაგიდით">
+<img class="tall" src="img/photo-6.jpg" alt="საკლასო ოთახი ფანჯრით">
+<img class="tall" src="img/photo-7.jpg" alt="ოთახი მაგიდით და საათით">
+<img class="wide" src="img/photo-0.jpg" alt="დერეფანი">
+<img src="img/photo-5.jpg" alt="მერხები">
+<img src="img/photo-4.jpg" alt="მწვანე კუთხე">
+</div>
+</div>
+</section>
+
+<section class="band terms" id="terms">
+<div class="wrap">
+<h2>პირობები</h2>
+<dl class="qa">
+<div><dt>რამდენი გაკვეთილია უფასო?</dt><dd>პირველი და მეორე გაკვეთილი უფასოა. მესამე გაკვეთილიდან დასწრება გადახდის შემდეგ არის შესაძლებელი.</dd></div>
+<div><dt>როგორ დავრეგისტრირდე?</dt><dd>ადგილზე, სარეგისტრაციო ბარათის შევსებით. არასრულწლოვანი მოსწავლისთვის ბარათს მშობელიც ავსებს. რეგისტრატორი შეგირჩევთ სასურველ განრიგს.</dd></div>
+<div><dt>როგორ ხდება გადახდა?</dt><dd>საქართველოს ბანკისა და ლიბერთი ბანკის ფილიალებში, ცენტრის ანგარიშზე.</dd></div>
+<div><dt>ჯგუფური თუ ინდივიდუალური?</dt><dd>ორივე შესაძლებელია, მოსწავლის სურვილისა და საჭიროების მიხედვით.</dd></div>
+</dl>
+</div>
+</section>
+
+<section class="band contact" id="contact">
+<div class="wrap two">
+<form class="form" id="f">
+<h2>ჩაეწერეთ უფასო გაკვეთილზე</h2>
+<p class="sub">დაგირეკავთ და შეგირჩევთ მოსახერხებელ დროს.</p>
+<label for="nm">სახელი</label><input id="nm" autocomplete="name" required>
+<label for="ph">ტელეფონი</label><input id="ph" type="tel" autocomplete="tel" placeholder="5XX XX XX XX" required>
+<label for="pr">პროგრამა</label><select id="pr"><option>ეროვნული გამოცდები</option><option>სასკოლო საგნები</option><option>ლოგიკცენტრი</option></select>
+<button class="btn" type="submit">გაგზავნა</button>
+<p class="ok" id="ok" hidden>მადლობა! მაკეტში ფორმა არ იგზავნება. რეალურ საიტზე განაცხადი ცენტრის ელფოსტაზე მივა.</p>
+</form>
+<div class="reach">
+<h3>ან დაგვიკავშირდით პირდაპირ</h3>
+<ul class="lines">
+<li><span>ტელეფონი</span><a href="tel:+995577386177">577 38 61 77</a></li>
+<li><span>ელფოსტა</span><a href="mailto:contact@mimosi.ge">contact@mimosi.ge</a></li>
+<li><span>Facebook</span><a href="https://www.facebook.com/mimosi.ge/">facebook.com/mimosi.ge</a></li>
+<li><span>მისამართი</span><div>თბილისი, მუხიანის დასახლება, I მიკრორაიონი, კორპუსი 13. <a href="https://www.google.com/maps/search/?api=1&amp;query=%E1%83%97%E1%83%91%E1%83%98%E1%83%9A%E1%83%98%E1%83%A1%E1%83%98%2C%20%E1%83%9B%E1%83%A3%E1%83%AE%E1%83%98%E1%83%90%E1%83%9C%E1%83%98">გზის მითითება</a></div></li>
+</ul>
+<figure class="door"><img src="img/photo-11.jpg" alt="შესასვლელი წარწერით ცოდნის სახლი მიმოსი"><figcaption>შესასვლელი წარწერით „ცოდნის სახლი მიმოსი“</figcaption></figure>
+</div>
+</div>
+</section>
+
+<footer class="foot">
+<div class="wrap">
+<a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg><span>ცოდნის სახლი <b>მიმოსი</b></span></a>
+<p>© 2026 ცოდნის სახლი მიმოსი, მუხიანი, თბილისი</p>
+<p>მაკეტი: ტექსტები ამჟამინდელი საიტიდანაა, ფორმა არ იგზავნება. <a href="index.html" style="color:var(--ye)">ყველა ვარიანტი</a></p>
+</div>
+</footer>
+<div class="callbar"><a class="btn" href="tel:+995577386177">დარეკვა</a><a class="btn ghost" href="#contact">ჩაწერა</a></div>
+<a class="mock" href="index.html">ვარიანტი B · მაკეტი ← ყველა ვარიანტი</a>
+
+<script>
+{
+const programs = [
+  {name: 'ეროვნული გამოცდები', who: 'აბიტურიენტებისთვის', items: ['მომზადება საგამოცდო საგნებში მასზე მორგებული გზით', '20-ზე მეტი სიმულირებული გამოცდა კურსის განმავლობაში', 'შედეგების სწრაფი ანალიზი და კურსის კორექცია']},
+  {name: 'სასკოლო საგნები', who: 'მოსწავლეებისთვის', items: ['ეროვნული სასწავლო გეგმის ყველა საგანი, გაღრმავებულად', 'მომზადება საატესტატო გამოცდებისთვის', 'ჯგუფური ან ინდივიდუალური გაკვეთილები']},
+  {name: 'ლოგიკცენტრი', who: 'შაბათ-კვირის სკოლა პატარებისთვის', items: ['წიგნიერება: წაკითხულის გააზრება და დისკუსია', 'მათემატიკური ლოგიკა, პედაგოგი ნატალია ჭყონია', 'გამოყენებითი ხელოვნება: ხატვა, ძერწვა, მოზაიკა']}
+];
+const roof = '<svg class="roof" viewBox="0 0 300 46" preserveAspectRatio="none" aria-hidden="true"><path d="M150 0Q100 22 0 27V46Q100 40 150 17Z" fill="#ffb600"/><path d="M150 0Q200 22 300 27V46Q200 40 150 17Z" fill="#ffc61a"/></svg>';
+document.getElementById('cards').innerHTML = programs.map((p, i) =>
+  `<article class="card">${roof}<div class="card-body"><h3>${p.name}</h3><p class="for">${p.who}</p><ul>${p.items.map(t => `<li>${t}</li>`).join('')}</ul><a class="go" href="#contact" data-i="${i}">ჩაწერა უფასო გაკვეთილზე →</a></div></article>`).join('');
+const sel = document.getElementById('pr');
+document.querySelectorAll('.go').forEach(a => a.addEventListener('click', () => { sel.selectedIndex = +a.dataset.i; }));
+document.getElementById('f').addEventListener('submit', e => { e.preventDefault(); document.getElementById('ok').hidden = false; });
+}
+</script>
+</body>
+</html>
